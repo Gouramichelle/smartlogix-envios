@@ -179,4 +179,11 @@ class EnvioServiceTest {
         assertThat(envioService.obtenerPorId(1L)).contains(envio);
         assertThat(envioService.obtenerPorPedido(1L)).contains(envio);
     }
+
+    @Test
+    @DisplayName("obtenerPorSeguimiento() delega en el repositorio")
+    void obtenerPorSeguimiento() {
+        when(envioRepository.findByNumeroSeguimiento("SLX-ABC123")).thenReturn(Optional.of(envio));
+        assertThat(envioService.obtenerPorSeguimiento("SLX-ABC123")).contains(envio);
+    }
 }

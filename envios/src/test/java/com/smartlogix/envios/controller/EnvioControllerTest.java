@@ -75,6 +75,22 @@ class EnvioControllerTest {
     }
 
     @Test
+    @DisplayName("obtenerPorSeguimiento() retorna 200 cuando existe")
+    void obtenerPorSeguimiento_existe() {
+        when(envioService.obtenerPorSeguimiento("SLX-ABC123")).thenReturn(Optional.of(envio));
+        assertThat(envioController.obtenerPorSeguimiento("SLX-ABC123").getStatusCode())
+                .isEqualTo(HttpStatus.OK);
+    }
+
+    @Test
+    @DisplayName("obtenerPorSeguimiento() retorna 404 cuando no existe")
+    void obtenerPorSeguimiento_noExiste() {
+        when(envioService.obtenerPorSeguimiento("XXX")).thenReturn(Optional.empty());
+        assertThat(envioController.obtenerPorSeguimiento("XXX").getStatusCode())
+                .isEqualTo(HttpStatus.NOT_FOUND);
+    }
+
+    @Test
     @DisplayName("cotizar() retorna 200 con las cotizaciones")
     void cotizar() {
         List<Cotizacion> cots = List.of(new Cotizacion("CORREOS", 2590, 3));

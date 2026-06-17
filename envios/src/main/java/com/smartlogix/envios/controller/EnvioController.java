@@ -55,6 +55,14 @@ public class EnvioController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    /** Consulta pública de un envío por su número de seguimiento. */
+    @GetMapping("/seguimiento/{numeroSeguimiento}")
+    public ResponseEntity<Envio> obtenerPorSeguimiento(@PathVariable String numeroSeguimiento) {
+        return envioService.obtenerPorSeguimiento(numeroSeguimiento)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     /** Cotiza el envío con todos los transportistas disponibles. */
     @GetMapping("/cotizar")
     public ResponseEntity<List<Cotizacion>> cotizar(

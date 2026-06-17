@@ -45,6 +45,10 @@ public class EnvioService {
         return envioRepository.findByPedidoId(pedidoId);
     }
 
+    public Optional<Envio> obtenerPorSeguimiento(String numeroSeguimiento) {
+        return envioRepository.findByNumeroSeguimiento(numeroSeguimiento);
+    }
+
     /**
      * Crea un nuevo envío. Si el transportista viene indicado se usa ese; si no,
      * se selecciona automáticamente la alternativa más económica.
