@@ -53,6 +53,7 @@ implementar `Transportista` y registrarlo en la fábrica (principio Open/Closed)
 | GET    | `/api/envios` | Lista todos los envíos |
 | GET    | `/api/envios/{id}` | Obtiene un envío por su ID |
 | GET    | `/api/envios/pedido/{pedidoId}` | Envío asociado a un pedido |
+| GET    | `/api/envios/seguimiento/{numeroSeguimiento}` | Consulta pública por nº de seguimiento (tracking) |
 | GET    | `/api/envios/cotizar?pesoKg=&region=` | Cotiza con los 3 transportistas |
 | POST   | `/api/envios` | Crea un envío (transportista indicado o automático) |
 | PUT    | `/api/envios/{id}/estado?estado=` | Actualiza el estado (PREPARANDO, EN_RUTA, ENTREGADO) |
